@@ -1,0 +1,16 @@
+{
+  "name": "amikoo-ai",
+  "description": "An open-source testing factory: QA agents that explore your app and write, run, and fix end-to-end Playwright tests.",
+  "owner": {
+    "name": "Muuklabs Inc",
+    "url": "https://amikoo.ai"
+  },
+  "plugins": [
+    {
+      "name": "amikoo",
+      "source": "./",
+      "description": "An open-source testing factory: QA agents that explore your app and write, run, and fix end-to-end Playwright tests.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+node_modules/
+.amikoo/
+.DS_Store
+*.log
+capture/e2e/projects/
+evals/
+*.env*

@@ -1,0 +1,111 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate plugin layout
+        run: node scripts/validate.mjs
+
+  capture:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: capture
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: capture/package-lock.json
+      - run: npm ci
+      - name: Typecheck, and confirm the shipped capture matches its source
+        run: npm run check
+
+  # The runner, the failure capture and the scripts on Windows, through Git Bash as Claude Code
+  # runs them there. The checkout keeps the runner's default line endings (CRLF), as a Windows
+  # user's clone would. The plugin's path and the temp folder both have a space, as under
+  # C:\Users\Jane Doe, so quoting bugs in NODE_OPTIONS or the capture's wrapper files show up.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: amikoo plugin/capture
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: amikoo plugin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Use a temp folder with a space
+        run: |
+          node -e '
+            const dir = require("path").join(process.env.RUNNER_TEMP, "temp dir");
+            require("fs").mkdirSync(dir, { recursive: true });
+            require("fs").appendFileSync(process.env.GITHUB_ENV, `TEMP=${dir}\nTMP=${dir}\n`);'
+      - name: Confirm the plugin and temp paths have a space
+        run: |
+          node -e '
+            const tmp = require("os").tmpdir();
+            if (!process.cwd().includes(" ") || !tmp.includes(" ")) throw new Error(`no space in ${process.cwd()} or ${tmp}`);
+            console.log(process.cwd(), "|", tmp);'
+      - name: Build the e2e test projects
+        run: node e2e/setup.mjs && node e2e/setup.mjs --edge
+      - name: Capture matrix
+        run: node e2e/matrix.mjs
+      - name: Capture edge cases
+        run: node e2e/edge.mjs
+      - name: Scripts and capture runs print relative paths with forward slashes
+        working-directory: amikoo plugin/capture/e2e/projects/esm
+        run: |
+          node ../../../../skills/amikoo-setup/scripts/setup.mjs > setup.json || { cat setup.json; exit 1; }
+          node ../../../../skills/amikoo-test-audit/scripts/audit.mjs tests > audit.json || { cat audit.json; exit 1; }
+          node ../../../../skills/amikoo-run-tests/scripts/run.mjs > capture-run.json || true
+          node ../../../../skills/amikoo-triage/scripts/capture.mjs > triage.json || { cat triage.json; exit 1; }
+          node -e '
+            const fs = require("fs"), os = require("os"), path = require("path");
+            const run = JSON.parse(fs.readFileSync("capture-run.json", "utf8"));
+            if (run.capture?.captured !== 3) throw new Error(`capture run: ${run.capture?.captured ?? 0} of 3 failures captured\n${JSON.stringify(run, null, 2)}`);
+            if (!fs.existsSync(path.join(os.tmpdir(), "amikoo-capture-wrappers"))) throw new Error(`no capture wrappers under ${os.tmpdir()}`);
+            for (const file of ["setup.json", "audit.json", "capture-run.json", "triage.json"]) {
+              const text = fs.readFileSync(file, "utf8");
+              const bad = [];
+              // A relative path with a backslash; absolute paths (D:\...) are left alone.
+              JSON.parse(text, (key, value) => {
+                if (typeof value === "string" && /^[^:\s]+\\/.test(value)) bad.push(`${key}: ${value}`);
+                return value;
+              });
+              if (bad.length) throw new Error(`${file} has backslash paths: ${bad.join(", ")}\n${text}`);
+              console.log(`${file}: ok`);
+            }'
+      # Last: it edits the project's tests.
+      - name: The runner flags test edits made without an assertion-check snapshot
+        working-directory: amikoo plugin/capture/e2e/projects/esm
+        run: |
+          git init -q && git add tests && git -c user.name=ci -c user.email=ci@example.com commit -qm tests
+          node ../../../../skills/amikoo-triage/scripts/assertion-guard.mjs save tests/login.spec.ts > /dev/null
+          echo "// edited after a snapshot" >> tests/login.spec.ts
+          echo "// edited with no snapshot" >> tests/nav.spec.ts
+          node ../../../../skills/amikoo-run-tests/scripts/run.mjs --no-capture > run.json || true
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync("run.json", "utf8"));
+            const files = r.uncheckedTestEdits?.files ?? [];
+            if (JSON.stringify(files) !== JSON.stringify(["tests/nav.spec.ts"])) {
+              throw new Error(`uncheckedTestEdits ${JSON.stringify(files)}, expected ["tests/nav.spec.ts"]\n${JSON.stringify(r, null, 2)}`);
+            }
+            console.log("uncheckedTestEdits:", files);'

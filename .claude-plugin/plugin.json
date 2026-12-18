@@ -1,0 +1,16 @@
+{
+  "name": "amikoo",
+  "displayName": "Amikoo",
+  "version": "0.1.0",
+  "description": "An open-source testing factory: QA agents that explore your app and write, run, and fix end-to-end Playwright tests.",
+  "icon": "./.claude-plugin/icon.png",
+  "author": {
+    "name": "Muuklabs Inc",
+    "url": "https://amikoo.ai"
+  },
+  "homepage": "https://amikoo.ai",
+  "repository": "https://github.com/amikoo-ai/amikoo-testing-factory",
+  "supportUrl": "https://github.com/amikoo-ai/amikoo-testing-factory/issues",
+  "license": "Apache-2.0",
+  "keywords": ["qa", "testing", "playwright", "e2e", "browser", "agents", "maintenance", "AI-SDLC"]
+}

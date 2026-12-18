@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Demo Gym</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #1e1b2e; color: #eee; margin: 0; }
+    main { max-width: 420px; margin: 60px auto; background: #2a2640; padding: 32px; border-radius: 16px; }
+    label { display: block; margin-top: 14px; font-size: 14px; }
+    input { width: 100%; box-sizing: border-box; padding: 10px; margin-top: 4px; border-radius: 8px; border: 1px solid #555; background: #15131f; color: #eee; }
+    button { margin-top: 18px; padding: 10px 16px; border-radius: 8px; border: 0; background: #7c5cff; color: white; font-weight: 600; cursor: pointer; }
+    nav button { margin-right: 6px; background: #3b3557; }
+    .error { color: #ff8a8a; margin-top: 12px; }
+    .hint { color: #999; font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <main id="login">
+    <h1>Demo Gym</h1>
+    <h2>Sign In</h2>
+    <form id="form">
+      <label>Email <input type="email" placeholder="you@example.com" autocomplete="username"></label>
+      <label>Password <input type="password" placeholder="••••••••" autocomplete="current-password"></label>
+      <button type="submit" data-testid="login-submit">Sign In</button>
+      <p class="error" id="error" role="alert" hidden>Invalid email or password. Try again.</p>
+    </form>
+    <p class="hint">Admin: admin@example.com / admin123 · Member: member@example.com / member123</p>
+  </main>
+  <main id="admin" hidden>
+    <h1>Admin</h1>
+    <nav aria-label="Sections">
+      <button data-testid="tab-classes">Classes</button>
+      <button data-testid="tab-members">Members</button>
+      <button data-testid="tab-today">Today</button>
+      <button data-testid="tab-instructors">Instructors</button>
+    </nav>
+    <table aria-label="Members">
+      <tr><th>Name</th><th>Plan</th></tr>
+      <tr><td>Ann Lee</td><td>Gold</td></tr>
+      <tr><td>Bo Diaz</td><td>Basic</td></tr>
+    </table>
+  </main>
+  <main id="member" hidden>
+    <h1>Welcome back</h1>
+    <h2>Class Calendar</h2>
+    <ul><li>Mon 7:00 Spin</li><li>Wed 18:00 Yoga</li></ul>
+  </main>
+  <script>
+    console.log('demo gym: page loaded');
+    const users = { 'admin@example.com': ['admin123', 'admin'], 'member@example.com': ['member123', 'member'] };
+    document.getElementById('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const [email, password] = [...e.target.querySelectorAll('input')].map((i) => i.value);
+      const user = users[email];
+      if (!user || user[0] !== password) { document.getElementById('error').hidden = false; return; }
+      document.getElementById('login').hidden = true;
+      document.getElementById(user[1]).hidden = false;
+    });
+  </script>
+</body>
+</html>
