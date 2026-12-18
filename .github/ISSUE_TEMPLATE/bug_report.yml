@@ -1,0 +1,87 @@
+name: Bug report
+description: Something in Amikoo doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. For a security problem, don't use this form: report it privately from the Security tab (see SECURITY.md).
+
+        Before you paste output, remove passwords, tokens and private URLs. Run summaries, captures and traces can contain what your tests typed.
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Coding tool
+      options:
+        - Claude Code
+        - Cursor
+        - Codex
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill (or its agent) that misbehaved.
+      options:
+        - amikoo-change-impact
+        - amikoo-coverage
+        - amikoo-explore
+        - amikoo-failure-report
+        - amikoo-fe-map
+        - amikoo-migrate-tests
+        - amikoo-qa
+        - amikoo-repo-map
+        - amikoo-run-tests
+        - amikoo-setup
+        - amikoo-test-audit
+        - amikoo-test-plan
+        - amikoo-triage
+        - amikoo-write-tests
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you asked the agent, and what it did.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. In a project with Playwright 1.5x, ask "…"
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The script's JSON summary or the error, with secrets removed.
+      render: text
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: macOS 15, Ubuntu 24.04, Windows 11 (Git Bash)…
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: Amikoo, Node and Playwright.
+      placeholder: Amikoo 0.1.0, Node 22.15.0, @playwright/test 1.58.2
+    validations:
+      required: true

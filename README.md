@@ -115,7 +115,7 @@ Your code, tests and results stay with you: no account, no telemetry, and the pl
   - `amikoo-failure-report` opens issues in your tracker only when you ask, with the tools you have connected, and confirms each one with you.
 - **Failure capture.** When a test fails, `amikoo-run-tests` records the page at that moment: its elements (with text and identifying attributes), a screenshot with those elements numbered, and the failed action, locator, console errors and failed requests. `amikoo-triage` repairs tests from it. Field values are kept as typed, except password fields, which keep only their length. The capture is also attached to the test results, so it appears in your Playwright report and in any reporter that uploads results. Playwright's own traces, which runs keep for each failed test, are attached too and record every value a test types, passwords included. It works by preloading a script into Playwright's processes for that run only; your tests, config and dependencies don't change.
 - **Temporary files.** A test run that keeps your reporters (the default) writes `.amikoo-run-<pid>.config.ts` next to your Playwright config, a small config that imports yours and adds the plugin's JSON reporter; it is deleted when the run ends. The capture's generated wrapper modules go to an `amikoo-capture-wrappers` folder in your system's temp directory.
-- **Your reporters.** Runs started by the plugin use your Playwright config as it is, reporters included. A reporter that uploads results (to a dashboard, say) uploads these runs too. To keep a run from reaching it, ask for a run with only the plugin's own reporters (`--replace-reporters`).
+- **Your test reporters.** Amikoo runs your tests using your existing Playwright configuration, including its reporters. If your project is configured to send test results to an external service, runs started by Amikoo will also be reported there. Amikoo itself sends nothing. To keep results from being sent to that service, just ask, for example: "Run the tests without uploading the results."
 
 ## Credentials
 
@@ -139,7 +139,9 @@ Never put passwords in steps files. Use `"value": "$ENV:APP_PASSWORD"` and set t
 
 ## Community and support
 
-- **Questions, bugs and ideas:** [GitHub issues](https://github.com/amikoo-ai/amikoo-testing-factory/issues). For a bug, include your tool (Claude Code, Cursor or Codex), your OS, your Node and Playwright versions, and the skill involved.
+- **Bugs:** [GitHub issues](https://github.com/amikoo-ai/amikoo-testing-factory/issues/new/choose). The bug report form asks for your tool, OS, versions and the skill involved.
+- **Questions and ideas:** [Discussions](https://github.com/amikoo-ai/amikoo-testing-factory/discussions)
+- **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md)
 - **Every skill and agent:** [docs/SKILLS.md](docs/SKILLS.md), with an example request for each
 - **What changed:** [CHANGELOG.md](CHANGELOG.md)
 - **Support in each tool:** [docs/HOSTS.md](docs/HOSTS.md)
@@ -147,7 +149,7 @@ Never put passwords in steps files. Use `"value": "$ENV:APP_PASSWORD"` and set t
 
 ## Contributing
 
-Contributions are welcome. The conventions for skills, agents and scripts are in [AGENTS.md](AGENTS.md), which AI coding agents working on this repo also follow.
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and the [Code of Conduct](CODE_OF_CONDUCT.md). The conventions for skills, agents and scripts are in [AGENTS.md](AGENTS.md), which AI coding agents working on this repo also follow.
 
 | Path | What it is |
 |---|---|
