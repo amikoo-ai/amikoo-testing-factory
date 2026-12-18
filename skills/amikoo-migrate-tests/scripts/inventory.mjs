@@ -147,8 +147,8 @@ function closeParen(skel, openIdx) {
 }
 
 // ─── URLs ───────────────────────────────────────────────────────────────────
-// URLs found in code or config can carry credentials (https://user:pass@host)
-// or tokens in the query. Only report what is safe to print.
+// URLs found in code or config can carry credentials (a user name and password before
+// the host) or tokens in the query. Only report what is safe to print.
 
 function safeOrigin(u) {
   try {

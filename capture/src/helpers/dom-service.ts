@@ -1,6 +1,6 @@
 /*!
  * DOM node classes and DomService, ported from the Python DOM module of browser-use
- * (https://github.com/browser-use/browser-use, browser_use/dom/).
+ * (the browser-use/browser-use repository on GitHub, browser_use/dom/).
  * Copyright (c) 2024 Gregor Zunic. Licensed under the MIT License; the full text is in NOTICE.
  * Modifications Copyright 2026 Muuklabs Inc, licensed under the Apache License 2.0.
  */

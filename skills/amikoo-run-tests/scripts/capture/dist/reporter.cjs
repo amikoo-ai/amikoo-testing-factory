@@ -394,8 +394,8 @@ var _currentDir = __dirname;
 
 // src/capture.ts
 var CAPTURED = Symbol.for("amikoo-capture.captured");
-function resolveOutputDir(testInfo, env = process.env) {
-  const root = env.AMIKOO_CAPTURE_DIR || import_path.default.join("test-results", "amikoo-capture");
+function resolveOutputDir(testInfo, captureDir = process.env.AMIKOO_CAPTURE_DIR) {
+  const root = captureDir || import_path.default.join("test-results", "amikoo-capture");
   const slug = testInfo.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "test";
   const id = String(testInfo.testId || "");
   const retry = testInfo.retry ? `-retry${testInfo.retry}` : "";
@@ -657,7 +657,7 @@ var reporter_default = CaptureReporter;
 });
 /*!
  * DOM node classes and DomService, ported from the Python DOM module of browser-use
- * (https://github.com/browser-use/browser-use, browser_use/dom/).
+ * (the browser-use/browser-use repository on GitHub, browser_use/dom/).
  * Copyright (c) 2024 Gregor Zunic. Licensed under the MIT License; the full text is in NOTICE.
  * Modifications Copyright 2026 Muuklabs Inc, licensed under the Apache License 2.0.
  */

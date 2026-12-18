@@ -978,8 +978,8 @@ var MIN_BUDGET_MS = 1e4;
 var FALLBACK_RESERVE_MS = 5e3;
 var WALK_SHARE = 0.6;
 var CLEANUP_TIMEOUT_MS = 1e3;
-function resolveBudgetMs(testTimeoutMs, env = process.env) {
-  const fromEnv = Number(env.AMIKOO_CAPTURE_BUDGET_MS);
+function resolveBudgetMs(testTimeoutMs, budgetSetting = process.env.AMIKOO_CAPTURE_BUDGET_MS) {
+  const fromEnv = Number(budgetSetting);
   let budget = Number.isFinite(fromEnv) && fromEnv > 0 ? fromEnv : DEFAULT_BUDGET_MS;
   if (testTimeoutMs > 0) budget = Math.min(budget, Math.floor(testTimeoutMs / 2));
   return Math.max(budget, MIN_BUDGET_MS);
@@ -1119,8 +1119,8 @@ async function attachArtifacts(testInfo, failureInfoPath, extraction) {
     await attach(testInfo, "capture-failure_screenshot_plain.png", extraction.plainScreenshotPath, "image/png");
   }
 }
-function resolveOutputDir(testInfo, env = process.env) {
-  const root = env.AMIKOO_CAPTURE_DIR || import_path3.default.join("test-results", "amikoo-capture");
+function resolveOutputDir(testInfo, captureDir = process.env.AMIKOO_CAPTURE_DIR) {
+  const root = captureDir || import_path3.default.join("test-results", "amikoo-capture");
   const slug = testInfo.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "test";
   const id = String(testInfo.testId || "");
   const retry = testInfo.retry ? `-retry${testInfo.retry}` : "";
@@ -1208,7 +1208,7 @@ function onTestFunctionEnd(testInfo, callback) {
 });
 /*!
  * DOM node classes and DomService, ported from the Python DOM module of browser-use
- * (https://github.com/browser-use/browser-use, browser_use/dom/).
+ * (the browser-use/browser-use repository on GitHub, browser_use/dom/).
  * Copyright (c) 2024 Gregor Zunic. Licensed under the MIT License; the full text is in NOTICE.
  * Modifications Copyright 2026 Muuklabs Inc, licensed under the Apache License 2.0.
  */
