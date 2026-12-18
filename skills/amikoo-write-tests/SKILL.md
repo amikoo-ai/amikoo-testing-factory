@@ -40,7 +40,7 @@ Report only what ran. If a command was blocked, not approved, or never started, 
 
 ## Report
 
-- A table: AC | test file and name | level | result (pass / fail / uncovered / blocked).
+- A table: AC | test file and name | level | result (passed, failed, uncovered or blocked).
 - Each suite's totals as `<passed> passed, <failed> failed`, and the run folder. Report a suite that could not run as such; never infer a pass.
 - For each failure: the AC, test name and first error line, and whether triage is needed.
 - The list of new or changed test files, so the `amikoo-coverage` skill can verify them.

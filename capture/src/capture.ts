@@ -27,8 +27,8 @@ export const CLEANUP_TIMEOUT_MS = 1_000;
 // AMIKOO_CAPTURE_BUDGET_MS overrides the default; when the test has a timeout, the budget is also
 // held to half of it, because a timed-out test's teardown gets one more test-timeout slot and the
 // capture must finish well inside it. MIN_BUDGET_MS is the floor either way.
-export function resolveBudgetMs(testTimeoutMs: number, env: Record<string, string | undefined> = process.env): number {
-  const fromEnv = Number(env.AMIKOO_CAPTURE_BUDGET_MS);
+export function resolveBudgetMs(testTimeoutMs: number, budgetSetting = process.env.AMIKOO_CAPTURE_BUDGET_MS): number {
+  const fromEnv = Number(budgetSetting);
   let budget = Number.isFinite(fromEnv) && fromEnv > 0 ? fromEnv : DEFAULT_BUDGET_MS;
   if (testTimeoutMs > 0) budget = Math.min(budget, Math.floor(testTimeoutMs / 2));
   return Math.max(budget, MIN_BUDGET_MS);
@@ -225,8 +225,8 @@ async function attachArtifacts(
 // resolveOutputDir
 // One folder per failed attempt: <AMIKOO_CAPTURE_DIR or test-results/amikoo-capture>/<slug>-<testId>[-retryN].
 // The test id keeps two tests with the same title (in different files or projects) apart.
-export function resolveOutputDir(testInfo: TestInfo, env: Record<string, string | undefined> = process.env): string {
-  const root = env.AMIKOO_CAPTURE_DIR || path.join('test-results', 'amikoo-capture');
+export function resolveOutputDir(testInfo: TestInfo, captureDir = process.env.AMIKOO_CAPTURE_DIR): string {
+  const root = captureDir || path.join('test-results', 'amikoo-capture');
   const slug = testInfo.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'test';
   const id = String(testInfo.testId || ''); // <fileId>-<testHash>: unique per test and project
   const retry = testInfo.retry ? `-retry${testInfo.retry}` : '';

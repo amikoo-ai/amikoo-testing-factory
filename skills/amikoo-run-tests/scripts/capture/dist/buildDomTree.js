@@ -1,5 +1,5 @@
 /*!
- * Adapted from buildDomTree.js in browser-use (https://github.com/browser-use/browser-use).
+ * Adapted from buildDomTree.js in browser-use (the browser-use/browser-use repository on GitHub).
  * Copyright (c) 2024 Gregor Zunic. Licensed under the MIT License; the full text is in NOTICE.
  * Modifications Copyright 2026 Muuklabs Inc, licensed under the Apache License 2.0.
  */
