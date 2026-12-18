@@ -139,7 +139,9 @@ Never put passwords in steps files. Use `"value": "$ENV:APP_PASSWORD"` and set t
 
 ## Community and support
 
-- **Questions, bugs and ideas:** [GitHub issues](https://github.com/amikoo-ai/amikoo-testing-factory/issues). For a bug, include your tool (Claude Code, Cursor or Codex), your OS, your Node and Playwright versions, and the skill involved.
+- **Bugs:** [GitHub issues](https://github.com/amikoo-ai/amikoo-testing-factory/issues/new/choose). The bug report form asks for your tool, OS, versions and the skill involved.
+- **Questions and ideas:** [Discussions](https://github.com/amikoo-ai/amikoo-testing-factory/discussions)
+- **Security problems:** report them privately, as described in [SECURITY.md](SECURITY.md)
 - **Every skill and agent:** [docs/SKILLS.md](docs/SKILLS.md), with an example request for each
 - **What changed:** [CHANGELOG.md](CHANGELOG.md)
 - **Support in each tool:** [docs/HOSTS.md](docs/HOSTS.md)
@@ -147,7 +149,7 @@ Never put passwords in steps files. Use `"value": "$ENV:APP_PASSWORD"` and set t
 
 ## Contributing
 
-Contributions are welcome. The conventions for skills, agents and scripts are in [AGENTS.md](AGENTS.md), which AI coding agents working on this repo also follow.
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and the [Code of Conduct](CODE_OF_CONDUCT.md). The conventions for skills, agents and scripts are in [AGENTS.md](AGENTS.md), which AI coding agents working on this repo also follow.
 
 | Path | What it is |
 |---|---|
